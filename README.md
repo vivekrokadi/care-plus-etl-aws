@@ -1,8 +1,8 @@
 <div align="center">
 
-# CarePlus — Serverless AWS ETL Pipeline
+# CarePlus —  AWS-Based Event-Driven ETL Pipeline
 
-**An event-driven, incremental Data Engineering pipeline built on AWS that extracts operational support data, transforms it into Apache Parquet using serverless AWS Lambda functions, loads it into Amazon Redshift Serverless, and powers interactive Power BI dashboards.**
+**An event-driven, incremental Data Engineering pipeline built on AWS that extracts operational support data, transforms it into Apache Parquet using AWS Lambda functions, loads it into Amazon Redshift, and powers interactive Power BI dashboards.**
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
@@ -49,7 +49,7 @@
 │ support-tickets/processed/*.parquet                            │
 │ support-logs/processed/*.parquet                               │
 └──────────────────────────────┬─────────────────────────────────┘
-                               │ Bulk Load via Redshift COPY
+                               │ Load via Redshift COPY
                                │ (sql/create_tables.sql)
                                ▼
 ┌────────────────────────────────────────────────────────────────┐
@@ -157,6 +157,6 @@ care-plus-etl-aws/
      python src/ingestion/ingest_tickets.py
      python src/ingestion/ingest_logs.py
      ```
-   * Run `sql/create_tables.sql` in the Amazon Redshift Serverless Query Editor (replacing `<AWS_ACCOUNT_ID>` and `<REDSHIFT_ACCESS_ROLE>` with your IAM role ARN) to create the tables and bulk-load the processed Parquet files from S3.
+   * Run `sql/create_tables.sql` in the Amazon Redshift Serverless Query Editor (replacing `<AWS_ACCOUNT_ID>` and `<REDSHIFT_ACCESS_ROLE>` with your IAM role ARN) to create the tables and load the processed Parquet files from S3.
 
 ---
